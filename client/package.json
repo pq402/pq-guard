@@ -1,0 +1,23 @@
+{
+  "name": "pq-guard-client",
+  "version": "0.1.0",
+  "description": "Client for the guard program. Local use only.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./guard.mjs",
+    "./rpc": "./rpc.mjs"
+  },
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "@solana/kit": "8.6.0",
+    "@noble/hashes": "2.4.0"
+  }
+}

@@ -1,0 +1,11 @@
+# The root is here, above falcon512, for one reason: Cargo hashes the full path of a crate outside the workspace root into its symbols, and then
+# the same source gives another file in another folder.
+[workspace]
+members = ["program"]
+exclude = ["falcon512", "tests"]
+resolver = "2"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

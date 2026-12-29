@@ -1,0 +1,21 @@
+[package]
+name = "pq_guard"
+version = "0.1.0"
+description = "A vault for an agent: Falcon-512 for owner and agent, limits enforced by the program"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pinocchio = { version = "=0.12.0", default-features = false, features = ["cpi"] }
+pinocchio-system = "=0.7.1"
+solana-sha256-hasher = { version = "=3.1.0", features = ["sha2"] }
+solana-define-syscall = "=5.4.0"
+# The verifier, a copy of our own library.
+pq402-falcon512 = { path = "../falcon512" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

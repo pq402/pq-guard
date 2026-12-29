@@ -1,0 +1,30 @@
+[package]
+name = "pq402-falcon512"
+description = "Falcon-512 signature verification for Solana programs (unaudited)"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["pq402-core"]
+publish = false
+
+[lib]
+name = "pq402_falcon512"
+
+[features]
+default = ["asm"]
+# SBF assembly on Solana targets. Needs RUSTC_BOOTSTRAP=1 when building for Solana; no effect on other targets.
+# Without it the portable Rust code runs on Solana too, at several times the compute units.
+asm = []
+
+[profile.test]
+opt-level = 2
+
+# Only for the test that compares keccak.rs with another implementation.
+[dev-dependencies]
+sha3 = "0.10"
+
+[workspace]
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))', 'cfg(target_feature, values("dynamic-frames"))']
