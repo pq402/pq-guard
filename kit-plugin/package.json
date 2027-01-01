@@ -1,0 +1,27 @@
+{
+  "name": "kit-plugin-pq-guard",
+  "version": "0.0.0",
+  "description": "Solana Kit plugin for the PQ Guard vault: payments signed with Falcon-512, within limits that the owner sets. Prototype, unaudited, test SOL only.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "test:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1"
+  },
+  "peerDependencies": { "@solana/kit": "^8.6.0" },
+  "devDependencies": {
+    "@solana/kit": "8.7.0",
+    "@solana/kit-plugin-litesvm": "0.23.0",
+    "@solana/kit-plugin-rpc": "0.23.0",
+    "@solana/kit-plugin-signer": "0.24.0",
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3"
+  }
+}

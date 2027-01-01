@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true, "erasableSyntaxOnly": true, "exactOptionalPropertyTypes": true, "lib": ["ES2024", "DOM"], "module": "NodeNext",
+    "noEmit": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true, "strict": true, "target": "ES2024", "types": ["node"], "verbatimModuleSyntax": true
+  },
+  "include": ["src", "test"]
+}
